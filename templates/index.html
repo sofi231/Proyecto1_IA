@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clasificador de Tickets - Proyecto IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel panel-left">
+        <p class="eyebrow">Sistema de Tickets</p>
+        <h1>Clasificador Naive Bayes</h1>
+        <p class="subtitle">
+          Ingresa los datos del ticket y el sistema predice la categoria entre Soporte Tecnico, Facturacion,
+          Consulta General, Queja o Cancelacion.
+        </p>
+
+        <form id="ticket-form" class="ticket-form">
+          <label for="subject">Asunto</label>
+          <input id="subject" name="subject" type="text" placeholder="Ej: No puedo acceder a mi cuenta" />
+
+          <label for="description">Descripción</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="8"
+            placeholder="Describe el problema o solicitud del cliente"
+          ></textarea>
+
+          <button type="submit">Clasificar Ticket</button>
+        </form>
+      </section>
+
+      <section class="panel panel-right">
+        <p class="eyebrow">Resultado</p>
+        <div id="result-empty" class="result-empty">
+          Completa el formulario y envia el ticket para ver la categoria.
+        </div>
+
+        <div id="result-box" class="result-box hidden">
+          <p><strong>Ticket ID:</strong> <span id="ticket-id"></span></p>
+          <p><strong>Categoria predicha:</strong> <span id="predicted-class"></span></p>
+          <div id="probability-bars" class="bars"></div>
+        </div>
+
+        <div id="error-box" class="error-box hidden">Debes ingresar asunto o descripcion</div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

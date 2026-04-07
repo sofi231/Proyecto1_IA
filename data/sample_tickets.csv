@@ -1,0 +1,16 @@
+subject,description,category
+No puedo iniciar sesion,Desde ayer el sistema rechaza mi contrasena y aparece error 403,Soporte Tecnico
+Error en app movil,La aplicacion se cierra cuando intento subir un archivo adjunto,Soporte Tecnico
+Cobro duplicado,Me cobraron dos veces la misma factura de marzo,Facturacion
+Consulta sobre factura,Quiero saber por que subio mi tarifa este mes,Facturacion
+Informacion de horarios,Necesito conocer el horario de atencion de soporte,Consulta General
+Duda sobre servicios,Que incluye el plan premium para empresas,Consulta General
+Mala atencion,El agente fue grosero y no resolvio mi problema,Queja
+Demora excesiva,Llevo una semana esperando respuesta de mi ticket,Queja
+Deseo cancelar,Quiero cancelar mi suscripcion al finalizar el mes,Cancelacion
+Cancelar inmediatamente,Ya no usare el servicio y solicito baja total,Cancelacion
+No carga el panel,El dashboard queda en blanco despues de iniciar sesion,Soporte Tecnico
+Factura incorrecta,La factura tiene un monto que no corresponde al plan contratado,Facturacion
+Consulta de integracion,Se puede integrar con Google Workspace,Consulta General
+Reclamo por soporte,Nadie responde mis correos desde hace dias,Queja
+Baja de cuenta,Por favor procesen la cancelacion de mi cuenta hoy,Cancelacion
