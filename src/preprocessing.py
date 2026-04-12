@@ -1,6 +1,27 @@
 import re
 from typing import Iterable, List, Set
 
+try:
+    from nltk.stem.snowball import SnowballStemmer as _SnowballStemmer
+    _stemmer = _SnowballStemmer("spanish")
+
+    def _stem(token: str) -> str:
+        return _stemmer.stem(token)
+
+except ImportError:  # NLTK no instalado — stemmer de respaldo minimalista
+    _SUFFIXES = (
+        "aciones", "ación", "ando", "iendo", "mente", "idad", "idad",
+        "ados", "idas", "idos", "adas", "mos", "nte", "do", "da",
+        "ar", "er", "ir", "es", "os", "as",
+    )
+
+    def _stem(token: str) -> str:  # type: ignore[misc]
+        for suffix in _SUFFIXES:
+            if token.endswith(suffix) and len(token) - len(suffix) >= 4:
+                return token[: len(token) - len(suffix)]
+        return token
+
+
 DEFAULT_STOPWORDS: Set[str] = {
     "a",
     "al",
@@ -119,8 +140,14 @@ def remove_stopwords(tokens: Iterable[str], stopwords: Set[str] = DEFAULT_STOPWO
     return [token for token in tokens if token not in stopwords and len(token) > 1]
 
 
-def preprocess_text(text: str, use_stopwords: bool = True) -> List[str]:
+def stem_tokens(tokens: List[str]) -> List[str]:
+    return [_stem(token) for token in tokens]
+
+
+def preprocess_text(text: str, use_stopwords: bool = True, use_stemming: bool = True) -> List[str]:
     tokens = tokenize(text)
     if use_stopwords:
-        return remove_stopwords(tokens)
+        tokens = remove_stopwords(tokens)
+    if use_stemming:
+        tokens = stem_tokens(tokens)
     return tokens

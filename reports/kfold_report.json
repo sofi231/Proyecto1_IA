@@ -1,0 +1,268 @@
+{
+  "k": 5,
+  "folds": [
+    {
+      "fold": 1,
+      "samples_test": 2000,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "Soporte Tecnico": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Facturacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Consulta General": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Queja": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Cancelacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "samples_test": 2000,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "Soporte Tecnico": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Facturacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Consulta General": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Queja": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Cancelacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "samples_test": 2000,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "Soporte Tecnico": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Facturacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Consulta General": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Queja": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Cancelacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "samples_test": 2000,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "Soporte Tecnico": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Facturacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Consulta General": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Queja": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Cancelacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "samples_test": 2000,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "Soporte Tecnico": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Facturacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Consulta General": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Queja": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        },
+        "Cancelacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 400
+        }
+      }
+    }
+  ],
+  "average_accuracy": 1.0,
+  "average_macro_f1": 1.0,
+  "average_per_class": {
+    "Soporte Tecnico": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Facturacion": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Consulta General": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Queja": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Cancelacion": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "confusion_matrix_total": [
+    [
+      2000,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2000,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2000,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2000,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2000
+    ]
+  ],
+  "classes": [
+    "Soporte Tecnico",
+    "Facturacion",
+    "Consulta General",
+    "Queja",
+    "Cancelacion"
+  ]
+}

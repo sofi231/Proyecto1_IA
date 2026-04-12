@@ -54,6 +54,7 @@ def evaluate_kfold(
     k: int = 5,
     alpha: float = 1.0,
     use_stopwords: bool = True,
+    use_stemming: bool = True,
     seed: int = 42,
 ) -> Dict:
     folds = stratified_kfold_indices(labels, k=k, seed=seed)
@@ -64,7 +65,7 @@ def evaluate_kfold(
     for fold_id, test_indices in enumerate(folds, start=1):
         x_train, y_train, x_test, y_test = _split_by_indices(documents, labels, test_indices)
 
-        model = MultinomialNaiveBayes(alpha=alpha, use_stopwords=use_stopwords)
+        model = MultinomialNaiveBayes(alpha=alpha, use_stopwords=use_stopwords, use_stemming=use_stemming)
         model.fit(x_train, y_train)
         y_pred = [model.predict(text) for text in x_test]
 

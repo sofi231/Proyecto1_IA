@@ -1,0 +1,30 @@
+[
+  {
+    "ticket_id": "TCK-20260412-8953",
+    "timestamp": "2026-04-12T14:46:40",
+    "subject": "No puedo acceder a mi cuenta",
+    "description": "Problemas al autenticarme",
+    "predicted_class": "Soporte Tecnico",
+    "probabilities": {
+      "Cancelacion": 9.013494473936989e-06,
+      "Consulta General": 1.992817210167254e-08,
+      "Facturacion": 4.582122495325309e-06,
+      "Queja": 3.1847477158288895e-08,
+      "Soporte Tecnico": 0.9999863526073816
+    }
+  },
+  {
+    "ticket_id": "TCK-20260412-6561",
+    "timestamp": "2026-04-12T14:46:56",
+    "subject": "Mi carro no enciende",
+    "description": "Al arrancar no prende",
+    "predicted_class": "Cancelacion",
+    "probabilities": {
+      "Cancelacion": 0.2,
+      "Consulta General": 0.2,
+      "Facturacion": 0.2,
+      "Queja": 0.2,
+      "Soporte Tecnico": 0.2
+    }
+  }
+]

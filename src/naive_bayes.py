@@ -8,9 +8,10 @@ from .preprocessing import preprocess_text
 
 
 class MultinomialNaiveBayes:
-    def __init__(self, alpha: float = 1.0, use_stopwords: bool = True) -> None:
+    def __init__(self, alpha: float = 1.0, use_stopwords: bool = True, use_stemming: bool = True) -> None:
         self.alpha = alpha
         self.use_stopwords = use_stopwords
+        self.use_stemming = use_stemming
         self.classes_: List[str] = []
         self.class_doc_counts: Dict[str, int] = {}
         self.class_total_words: Dict[str, int] = {}
@@ -21,7 +22,7 @@ class MultinomialNaiveBayes:
         self._fitted = False
 
     def _tokenize_documents(self, documents: Sequence[str]) -> List[List[str]]:
-        return [preprocess_text(doc, use_stopwords=self.use_stopwords) for doc in documents]
+        return [preprocess_text(doc, use_stopwords=self.use_stopwords, use_stemming=self.use_stemming) for doc in documents]
 
     def _document_term_frequency(self, tokens: List[str]) -> Counter:
         return Counter(tokens)
@@ -76,7 +77,7 @@ class MultinomialNaiveBayes:
         if not self._fitted:
             raise RuntimeError("El modelo debe estar entrenado antes de predecir")
 
-        tokens = preprocess_text(text, use_stopwords=self.use_stopwords)
+        tokens = preprocess_text(text, use_stopwords=self.use_stopwords, use_stemming=self.use_stemming)
         term_freq = self._document_term_frequency(tokens)
 
         scores = {}
@@ -108,6 +109,7 @@ class MultinomialNaiveBayes:
         payload = {
             "alpha": self.alpha,
             "use_stopwords": self.use_stopwords,
+            "use_stemming": self.use_stemming,
             "classes": self.classes_,
             "class_doc_counts": self.class_doc_counts,
             "class_total_words": self.class_total_words,
@@ -125,7 +127,11 @@ class MultinomialNaiveBayes:
 
         payload = json.loads(path.read_text(encoding="utf-8"))
 
-        model = cls(alpha=float(payload["alpha"]), use_stopwords=bool(payload.get("use_stopwords", True)))
+        model = cls(
+            alpha=float(payload["alpha"]),
+            use_stopwords=bool(payload.get("use_stopwords", True)),
+            use_stemming=bool(payload.get("use_stemming", True)),
+        )
         model.classes_ = list(payload["classes"])
         model.class_doc_counts = {k: int(v) for k, v in payload["class_doc_counts"].items()}
         model.class_total_words = {k: int(v) for k, v in payload["class_total_words"].items()}

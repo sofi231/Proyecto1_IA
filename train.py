@@ -20,6 +20,7 @@ def parse_args() -> argparse.Namespace:
         help="Columnas de texto para construir el documento",
     )
     parser.add_argument("--no-stopwords", action="store_true", help="Desactiva eliminacion de stopwords")
+    parser.add_argument("--no-stemming", action="store_true", help="Desactiva stemming")
     parser.add_argument("--seed", type=int, default=42, help="Semilla para K-Fold")
     return parser.parse_args()
 
@@ -36,6 +37,7 @@ def main() -> None:
         k=args.k,
         alpha=args.alpha,
         use_stopwords=not args.no_stopwords,
+        use_stemming=not args.no_stemming,
         seed=args.seed,
     )
 

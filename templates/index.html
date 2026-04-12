@@ -3,56 +3,209 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Clasificador de Tickets - Proyecto IA</title>
+    <title>Clasificador de Tickets — IA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
+
+    <!-- ── Topbar ─────────────────────────────────────────── -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>TicketAI</span>
+        </div>
+        <nav class="topbar-actions">
+          <button class="btn-ghost" id="btn-history" aria-label="Ver historial de tickets">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Historial
+          </button>
+          <button class="btn-ghost" id="btn-report" aria-label="Ver reporte K-Fold">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Reporte K-Fold
+          </button>
+          <button class="btn-ghost btn-retrain" id="btn-retrain" aria-label="Reentrenar modelo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Reentrenar
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ── Layout principal ───────────────────────────────── -->
     <main class="layout">
-      <section class="panel panel-left">
-        <p class="eyebrow">Sistema de Tickets</p>
-        <h1>Clasificador Naive Bayes</h1>
-        <p class="subtitle">
-          Ingresa los datos del ticket y el sistema predice la categoria entre Soporte Tecnico, Facturacion,
-          Consulta General, Queja o Cancelacion.
-        </p>
 
-        <form id="ticket-form" class="ticket-form">
-          <label for="subject">Asunto</label>
-          <input id="subject" name="subject" type="text" placeholder="Ej: No puedo acceder a mi cuenta" />
+      <!-- Panel formulario -->
+      <section class="panel panel-form" aria-label="Formulario de clasificación">
+        <div class="panel-header">
+          <p class="eyebrow">Nuevo ticket</p>
+          <h1>Clasificador de Tickets</h1>
+          <p class="subtitle">
+            Ingresa el asunto y descripción. El modelo Naive Bayes predice
+            la categoría de atención automáticamente.
+          </p>
+        </div>
 
-          <label for="description">Descripción</label>
-          <textarea
-            id="description"
-            name="description"
-            rows="8"
-            placeholder="Describe el problema o solicitud del cliente"
-          ></textarea>
-
-          <button type="submit">Clasificar Ticket</button>
+        <form id="ticket-form" class="ticket-form" novalidate>
+          <div class="field">
+            <label for="subject">Asunto</label>
+            <input id="subject" name="subject" type="text"
+              placeholder="Ej: No puedo acceder a mi cuenta" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="description">Descripción</label>
+            <textarea id="description" name="description" rows="7"
+              placeholder="Describe el problema o solicitud del cliente..."></textarea>
+          </div>
+          <button type="submit" id="submit-btn" class="btn-primary">
+            <span class="btn-text">Clasificar Ticket</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
         </form>
+
+        <div class="categories-hint">
+          <p class="hint-label">Categorías disponibles</p>
+          <div class="chips">
+            <span class="chip chip-soporte">Soporte Técnico</span>
+            <span class="chip chip-facturacion">Facturación</span>
+            <span class="chip chip-consulta">Consulta General</span>
+            <span class="chip chip-queja">Queja</span>
+            <span class="chip chip-cancelacion">Cancelación</span>
+          </div>
+        </div>
       </section>
 
-      <section class="panel panel-right">
-        <p class="eyebrow">Resultado</p>
+      <!-- Panel resultado -->
+      <section class="panel panel-result" aria-label="Resultado de clasificación" aria-live="polite">
         <div id="result-empty" class="result-empty">
-          Completa el formulario y envia el ticket para ver la categoria.
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <p class="empty-title">Esperando clasificación</p>
+          <p class="empty-sub">Completa el formulario para ver el resultado aquí.</p>
         </div>
 
         <div id="result-box" class="result-box hidden">
-          <p><strong>Ticket ID:</strong> <span id="ticket-id"></span></p>
-          <p><strong>Categoria predicha:</strong> <span id="predicted-class"></span></p>
-          <div id="probability-bars" class="bars"></div>
+          <div class="result-header">
+            <p class="eyebrow">Resultado</p>
+            <span id="ticket-id-badge" class="ticket-badge"></span>
+          </div>
+          <div class="verdict">
+            <p class="verdict-label">Categoría predicha</p>
+            <span id="predicted-class" class="verdict-class"></span>
+          </div>
+          <div class="bars-section">
+            <p class="bars-title">Confianza por categoría</p>
+            <div id="probability-bars" class="bars"></div>
+          </div>
         </div>
 
-        <div id="error-box" class="error-box hidden">Debes ingresar asunto o descripcion</div>
+        <div id="error-box" class="error-box hidden" role="alert">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="error-text"></span>
+        </div>
       </section>
     </main>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- Modal: Historial                                     -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <div id="modal-history" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Historial de tickets">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Historial de Tickets</h2>
+          <button class="modal-close" data-close="modal-history" aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="history-loading" class="modal-loading">
+            <span class="inline-spinner" aria-hidden="true"></span> Cargando historial...
+          </div>
+          <div id="history-empty" class="modal-empty hidden">No hay tickets clasificados aún.</div>
+          <div id="history-list" class="history-list hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- Modal: Reporte K-Fold                                -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <div id="modal-report" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Reporte K-Fold">
+      <div class="modal modal-wide">
+        <div class="modal-head">
+          <h2>Reporte K-Fold</h2>
+          <button class="modal-close" data-close="modal-report" aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="report-loading" class="modal-loading">
+            <span class="inline-spinner" aria-hidden="true"></span> Cargando reporte...
+          </div>
+          <div id="report-error" class="modal-error hidden"></div>
+          <div id="report-content" class="report-content hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- Modal: Reentrenar                                    -->
+    <!-- ════════════════════════════════════════════════════ -->
+    <div id="modal-retrain" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Reentrenar modelo">
+      <div class="modal">
+        <div class="modal-head">
+          <h2>Reentrenar Modelo</h2>
+          <button class="modal-close" data-close="modal-retrain" aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="retrain-desc">
+            Vuelve a entrenar el modelo desde cero con el dataset actual.
+            Este proceso puede tardar uno o dos minutos.
+          </p>
+          <div class="retrain-fields">
+            <div class="field">
+              <label for="retrain-dataset">Ruta del dataset</label>
+              <input id="retrain-dataset" type="text" value="data/tickets_dataset.csv" />
+            </div>
+            <div class="retrain-row">
+              <div class="field">
+                <label for="retrain-k">Folds (K)</label>
+                <input id="retrain-k" type="number" min="2" max="20" value="5" />
+              </div>
+              <div class="field">
+                <label for="retrain-alpha">Alpha (Laplace)</label>
+                <input id="retrain-alpha" type="number" min="0.01" max="10" step="0.1" value="1.0" />
+              </div>
+            </div>
+          </div>
+
+          <div id="retrain-status" class="retrain-status hidden"></div>
+
+          <button id="btn-retrain-confirm" class="btn-primary" style="margin-top:1rem;">
+            <span class="btn-text">Iniciar reentrenamiento</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <script src="/static/app.js"></script>
   </body>

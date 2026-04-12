@@ -1,6 +1,5 @@
 __pycache__/
 *.pyc
 .venv/
-models/*.json
-reports/*.json
-!.gitkeep
+# Los archivos generados (modelo y reportes) se incluyen en el repo como requisito del proyecto
+.claude

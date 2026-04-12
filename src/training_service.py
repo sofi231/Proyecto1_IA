@@ -17,6 +17,7 @@ def train_and_evaluate(
     k: int = 5,
     alpha: float = 1.0,
     use_stopwords: bool = True,
+    use_stemming: bool = True,
     seed: int = 42,
 ) -> Dict:
     documents, labels = load_dataset(
@@ -39,10 +40,11 @@ def train_and_evaluate(
         k=k,
         alpha=alpha,
         use_stopwords=use_stopwords,
+        use_stemming=use_stemming,
         seed=seed,
     )
 
-    model = MultinomialNaiveBayes(alpha=alpha, use_stopwords=use_stopwords)
+    model = MultinomialNaiveBayes(alpha=alpha, use_stopwords=use_stopwords, use_stemming=use_stemming)
     model.fit(documents, labels)
     model.save(model_output_path)
 
